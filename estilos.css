@@ -1,0 +1,1055 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000;
+  color: #fff;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 10000;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: #f5f5f5;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h2 {
+  text-align: center;
+  margin: 40px 0 20px;
+  font-size: 2rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: #222;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.nav a:hover {
+  color: #ff3366;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav a:focus {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.menu-btn {
+  display: none;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: white;
+  padding: 5px;
+}
+
+.menu-btn:focus {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.hero {
+  position: relative;
+  height: 60vh;
+  min-height: 500px;
+  max-height: 700px;
+  overflow: hidden;
+}
+
+.slider {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.hero-text {
+  position: absolute;
+  bottom: 15%;
+  left: 5%;
+  z-index: 10;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  max-width: 600px;
+}
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.tiendas {
+  padding: 40px 20px;
+}
+
+.tiendas-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  max-width: 1400px;
+  margin: 40px auto 0;
+  padding: 20px;
+  width: 100%;
+  align-items: stretch;
+}
+
+@media (max-width: 1200px) {
+  .tiendas-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .tiendas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.tienda-card {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-self: stretch;
+}
+
+.tienda-card h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.2rem;
+  min-height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tienda-card p {
+  margin: 0;
+  color: #666;
+  font-size: 0.95rem;
+  min-height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.tienda-link {
+  color: #ff3366;
+  text-decoration: underline;
+  font-weight: 500;
+  margin-top: auto;
+  display: inline-block;
+  transition: color 0.3s;
+}
+
+.tienda-link:hover {
+  color: #ff1a55;
+}
+
+.tienda-card:hover {
+  transform: scale(1.05);
+}
+
+.tienda-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.promos {
+  padding: 40px 20px;
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.promo-card {
+  background: #ff3366;
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: 0.3s;
+}
+
+.promo-card:hover {
+  background: #ff1a55;
+}
+
+.video-presentacion {
+  padding: 20px 20px 0 !important;
+  background: white;
+  text-align: center;
+  margin: 0 !important;
+}
+
+.video-presentacion h2 {
+  margin: 0 0 15px 0 !important;
+}
+
+.video-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto !important;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white !important;
+  line-height: 0;
+  padding: 0;
+  padding-bottom: 35%; /* Aspect ratio más ancho, menos alto */
+  position: relative;
+  height: 0;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-container video {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 450px !important;
+  display: block;
+  border-radius: 10px;
+  object-fit: contain !important;
+  background: white !important;
+  vertical-align: top;
+  outline: none;
+  border: none;
+}
+
+.funcionalidades-sitio {
+  max-width: 800px;
+  margin: 0 auto !important;
+  text-align: left;
+  background: #f5f5f5;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.funcionalidades-sitio h3 {
+  margin: 0 0 15px 0 !important;
+  text-align: center;
+}
+
+.funcionalidades-sitio ul {
+  list-style: none;
+}
+
+.funcionalidades-sitio li {
+  padding: 10px;
+  margin: 5px 0;
+  background: white;
+  border-radius: 5px;
+}
+
+.servicios {
+  padding: 40px 20px;
+  background: #f9f9f9;
+}
+
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.servicio-card {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.servicio-card:hover {
+  transform: translateY(-5px);
+}
+
+.servicio-icon {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.servicio-card h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #ff3366;
+}
+
+.servicio-card ul {
+  list-style: none;
+  margin-top: 15px;
+}
+
+.servicio-card li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.servicio-card li:before {
+  content: "✓ ";
+  color: #ff3366;
+  font-weight: bold;
+}
+
+.entretenimientos {
+  padding: 40px 20px;
+}
+
+.entretenimientos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.entretenimiento-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.entretenimiento-card:hover {
+  transform: scale(1.03);
+}
+
+.entretenimiento-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  max-width:100%; height:auto; display:block;
+}
+
+.entretenimiento-card h3 {
+  padding: 15px 20px 5px;
+  color: #ff3366;
+}
+
+.entretenimiento-card p {
+  padding: 0 20px 20px;
+  color: #444;
+}
+
+.mapa-container {
+  max-width: 1200px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+}
+
+.mapa-interactivo {
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mapa-plano {
+  position: relative;
+  background: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  height: 450px !important;
+  max-height: 450px !important;
+  border: 3px solid #ddd;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+
+.plano-fondo {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  max-width: 95% !important;
+  max-height: 95% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+.planta-label {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: linear-gradient(135deg, #ff3366 0%, #ff1a55 100%);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1rem;
+  z-index: 100;
+}
+
+.local-mapa {
+  position: absolute;
+  background: linear-gradient(135deg, #ff3366 0%, #ff5080 100%);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+  min-width: 120px;
+  text-align: center;
+}
+
+.local-mapa:hover {
+  transform: scale(1.2) translateY(-3px);
+}
+
+/* ================================ */
+/*  ESTILOS SECCIÓN GASTRONOMÍA    */
+/* ================================ */
+
+.gastronomia {
+  padding: 40px 20px;
+  background: #f5f5f5;
+}
+
+.gastronomia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 40px auto 0;
+}
+
+.gastronomia-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.gastronomia-card:hover {
+  transform: translateY(-5px);
+}
+
+.gastronomia-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.gastronomia-content {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.gastronomia-content h3 {
+  color: #ff3366;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.gastronomia-content p {
+  color: #444;
+  margin-bottom: 15px;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.gastronomia-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.gastronomia-info span {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+}
+
+/* ================================ */
+/*  ESTILOS SECCIÓN CONTACTO       */
+/* ================================ */
+
+.contacto {
+  padding: 60px 20px 80px;
+  background: #f5f5f5;
+  flex: 1;
+}
+
+.contacto h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 50px;
+}
+
+.contacto-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contacto-info,
+.formulario-contacto {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.contacto-info h3,
+.formulario-contacto h3 {
+  color: #ff3366;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.contacto-info p {
+  color: #333;
+  margin-bottom: 15px;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.contacto-info p strong {
+  color: #333;
+  font-weight: bold;
+}
+
+.contacto-info p:last-child {
+  margin-top: 20px;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.formulario-contacto form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formulario-contacto label {
+  color: #333;
+  font-weight: 500;
+  font-size: 1rem;
+  margin-bottom: -10px;
+}
+
+.formulario-contacto input,
+.formulario-contacto textarea {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: Arial, sans-serif;
+  color: #333;
+  transition: border-color 0.3s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.formulario-contacto input:focus,
+.formulario-contacto textarea:focus {
+  outline: none;
+  border-color: #ff3366;
+}
+
+.formulario-contacto textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.formulario-contacto button {
+  background: #ff3366;
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 10px;
+}
+
+.formulario-contacto button:hover {
+  background: #ff1a55;
+}
+
+.formulario-contacto button:focus {
+  outline: 3px solid rgba(255, 51, 102, 0.3);
+  outline-offset: 2px;
+}
+
+/* ================================ */
+/*  CHATBOT ESTILOS                */
+/* ================================ */
+
+.chatbot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+}
+
+.chatbot-toggle {
+  width: 60px;
+  height: 60px;
+  background: #ff3366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.chatbot-toggle span:first-child {
+  font-size: 1.5rem;
+}
+
+.chatbot-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #fff;
+  color: #ff3366;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.chatbot-window {
+  position: absolute;
+  bottom: 80px;
+  right: 0;
+  width: 350px;
+  height: 500px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  display: none;
+  flex-direction: column;
+}
+
+.chatbot-window.show {
+  display: flex;
+}
+
+.chatbot-header {
+  background: #ff3366;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 15px 15px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatbot-header h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.chatbot-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.chatbot-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.chatbot-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.chatbot-message {
+  padding: 12px 15px;
+  border-radius: 10px;
+  max-width: 80%;
+}
+
+.chatbot-message.bot {
+  background: #f0f0f0;
+  align-self: flex-start;
+}
+
+.chatbot-message.user {
+  background: #ff3366;
+  color: white;
+  align-self: flex-end;
+}
+
+.chatbot-input-container {
+  display: flex;
+  padding: 15px;
+  border-top: 1px solid #eee;
+  gap: 10px;
+}
+
+.chatbot-input-container input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.chatbot-input-container button {
+  background: #ff3366;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.chatbot-input-container button:hover {
+  background: #ff1a55;
+}
+
+/* ---------------------------- */
+/* ✅ FIX DEL MENÚ EN CELULAR    */
+/* ---------------------------- */
+@media (max-width: 768px) {
+
+  .nav {
+    display: none;
+    flex-direction: column;
+    background: white;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav.show {
+    display: flex;
+  }
+
+  .nav a {
+    color: #222;          /* <-- EL ARREGLO */
+    padding: 10px 0;
+  }
+
+  .nav a:hover {
+    background: #f5f5f5; /* <-- EL ARREGLO */
+    color: #ff3366;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+}
+
+
+/* ---------------------------- */
+/* EXTRA AJUSTES RESPONSIVE     */
+/* ---------------------------- */
+
+@media (max-width: 768px) {
+  .tiendas {
+    padding: 20px 15px;
+  }
+  .tiendas-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    margin: 20px auto 0 !important;
+    padding: 15px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    align-items: stretch !important;
+  }
+  .tienda-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    align-self: stretch !important;
+  }
+  .tienda-card h3 {
+    min-height: 2.4rem !important;
+  }
+  .tienda-card p {
+    min-height: 1.5rem !important;
+  }
+  .mapa-container {
+    padding: 0 15px !important;
+    margin: 0 auto 40px !important;
+  }
+  .mapa-interactivo {
+    padding: 15px !important;
+  }
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+  .servicios-grid,
+  .entretenimientos-grid,
+  .gastronomia-grid,
+  .contacto-container {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    height: 50vh;
+    min-height: 400px;
+    max-height: 600px;
+  }
+  .hero-text {
+    bottom: 10%;
+    left: 5%;
+    right: 5%;
+    max-width: 100%;
+  }
+  .hero-text h1 {
+    font-size: 1.8rem;
+  }
+  .hero-text p {
+    font-size: 1rem;
+  }
+  .video-presentacion {
+    padding: 15px 15px 0 !important;
+  }
+  .video-presentacion h2 {
+    font-size: 1.5rem !important;
+    margin-bottom: 10px !important;
+  }
+  .funcionalidades-sitio {
+    padding: 20px 15px !important;
+    margin: 20px 15px !important;
+  }
+  .funcionalidades-sitio h3 {
+    font-size: 1.2rem !important;
+  }
+  .funcionalidades-sitio li {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+  h2 {
+    font-size: 1.5rem;
+    margin: 30px 0 15px;
+  }
+  .mapa-plano {
+    height: 260px;
+  }
+}
+
+/* ================================ */
+/*  FIX RESPONSIVE GASTRONOMIA     */
+/* ================================ */
+
+@media (max-width: 768px) {
+
+  .gastronomia-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .gastronomia-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .gastronomia-card img {
+    height: 180px !important;
+    object-fit: cover !important;
+  }
+
+  /* ================================ */
+  /*  FIX RESPONSIVE CONTACTO        */
+  /* ================================ */
+
+  .contacto {
+    padding: 40px 15px 60px;
+  }
+
+  .contacto h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+
+  .contacto-container {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .contacto-info,
+  .formulario-contacto {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 25px 20px !important;
+  }
+
+  .contacto-info h3,
+  .formulario-contacto h3 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+  }
+
+  .formulario-contacto form {
+    width: 100% !important;
+    gap: 15px;
+  }
+
+  .chatbot-window {
+    width: calc(100vw - 40px);
+    max-width: 350px;
+    height: 450px;
+    bottom: 70px;
+  }
+}
+
+
+
